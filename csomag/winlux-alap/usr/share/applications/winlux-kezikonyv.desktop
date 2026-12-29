@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WINLUX Kézikönyv
+Comment=A WINLUX 26 felhasználói leírása
+Exec=xdg-open /usr/share/doc/winlux/WINLUX-26-Kezikonyv.pdf
+Icon=help-contents
+Categories=System;Documentation;
+Terminal=false

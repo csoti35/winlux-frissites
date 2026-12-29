@@ -1,0 +1,25 @@
+#!/bin/bash
+# WINLUX Telepito - dupla kattintasos telepites, mint Windowson
+f="$(readlink -f "$1")"; n="$(basename "$f")"
+[ -f "$f" ] || exit 1
+T="WINLUX Telepítő"
+case "${n,,}" in
+  *.deb)
+    p=$(dpkg-deb -f "$f" Package); v=$(dpkg-deb -f "$f" Version); d=$(dpkg-deb -f "$f" Description | head -1)
+    kdialog --title "$T" --yesno "Telepíted ezt a programot?\n\n$p ($v)\n$d" || exit 0
+    konsole --hold -e bash -c "echo 'Telepítés: $p'; pkexec apt-get install -y '$f' && echo && echo 'KÉSZ – a programot a Start menüben találod. Ezt az ablakot bezárhatod.' || echo 'HIBA történt a telepítés közben.'" ;;
+  *.appimage)
+    args=("$HOME/Programok" "Saját Programok mappa" on)
+    for m in /mnt/*; do mountpoint -q "$m" && args+=("$m/Programok" "$(basename "$m"): meghajtó" off); done
+    D=$(kdialog --title "$T" --radiolist "Hova telepítsem ezt a programot?\n$n" "${args[@]}") || exit 0
+    mkdir -p "$D" ~/.local/share/applications; cp -f "$f" "$D/$n"; chmod +x "$D/$n"
+    nm="${n%.*}"; printf '[Desktop Entry]\nType=Application\nName=%s\nExec="%s"\nIcon=application-x-executable\nTerminal=false\nCategories=Utility;\n' "$nm" "$D/$n" > ~/.local/share/applications/winlux-$nm.desktop
+    kdialog --title "$T" --msgbox "KÉSZ! A(z) $nm a Start menüben van."; "$D/$n" & ;;
+  *.flatpakref)
+    kdialog --title "$T" --yesno "Telepíted ezt a programot (Flathub)?\n\n$n" || exit 0
+    konsole --hold -e bash -c "flatpak install --user -y '$f' && echo 'KÉSZ – a Start menüben találod.'" ;;
+  *.sh)
+    kdialog --title "$T" --warningyesno "Ez egy telepítőszkript: $n\n\nCsak akkor futtasd, ha megbízható helyről van!\nFuttassam?" || exit 0
+    konsole --hold --workdir "$(dirname "$f")" -e bash "$f" ;;
+  *) kdialog --error "Ezt a fájltípust nem tudom telepíteni: $n" ;;
+esac

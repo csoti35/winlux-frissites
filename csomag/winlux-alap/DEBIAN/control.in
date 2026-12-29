@@ -1,0 +1,14 @@
+Package: winlux-alap
+Version: @VERSION@
+Architecture: all
+Maintainer: Csóti és Claude <winlux@users.noreply.github.com>
+Depends: python3, systemd
+Recommends: elisa, gimp
+Section: admin
+Priority: optional
+Homepage: https://winlux-torrent-download-hub.lovable.app/
+Description: WINLUX 26 alapcsomag és frissítései
+ A WINLUX saját javításai és kiegészítései: WINLUX Telepítő (dupla kattintásos
+ telepítés), állandó meghajtóhelyek (/mnt/D, /mnt/E ...) és Wine-meghajtók,
+ Steam-javítás Windows-lemezekhez, gyorsindítás-figyelő, SONiX/AVAX billentyűzet-
+ javítások, WINLUX Kézikönyv, Photopea – és a WINLUX frissítési csatornája.

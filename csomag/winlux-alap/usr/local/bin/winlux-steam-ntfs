@@ -1,0 +1,33 @@
+#!/bin/bash
+# WINLUX: ha egy Steam-könyvtár NTFS (Windowsos) lemezen van, a Proton "compatdata"
+# mappáját Linuxos lemezre tesszük (a játékfájlok maradnak a helyükön).
+# Ok: NTFS-en a Proton-előtag nem jön létre rendesen, és a játék azonnal kilép.
+TB="$HOME/.local/share/winlux-compatdata"
+FUT=0; pgrep -x steam >/dev/null 2>&1 && FUT=1
+KESZ=""
+for v in "$HOME/.steam/steam/steamapps/libraryfolders.vdf" \
+         "$HOME/.local/share/Steam/steamapps/libraryfolders.vdf" \
+         "$HOME/.steam/debian-installation/steamapps/libraryfolders.vdf"; do
+  [ -f "$v" ] && grep -oP '"path"\s+"\K[^"]+' "$v"
+done 2>/dev/null | sed 's#\\\\#/#g' | sort -u | while read -r P; do
+  [ -d "$P" ] || continue
+  case "$(findmnt -no FSTYPE -T "$P" 2>/dev/null)" in ntfs*|fuseblk) ;; *) continue;; esac
+  C="$P/steamapps/compatdata"
+  T="$TB/$(printf '%s' "$P" | tr -c 'A-Za-z0-9' '_')"
+  if [ -L "$C" ]; then
+    mkdir -p "$(readlink -m "$C")"            # elveszett cél -> újra létrehozzuk
+  elif [ -d "$C" ]; then
+    [ $FUT = 1 ] && continue                  # futó Steam alatt nem nyúlunk hozzá
+    mkdir -p "$T"
+    cp -a --no-preserve=ownership "$C/." "$T/" 2>/dev/null || true
+    mv "$C" "$C.winlux-regi-$(date +%Y%m%d%H%M)" && ln -s "$T" "$C" && echo "$P"
+  else
+    mkdir -p "$T" "$P/steamapps" && ln -s "$T" "$C" && echo "$P"
+  fi
+done > /tmp/winlux-steam-ntfs.$$ 
+if [ -s /tmp/winlux-steam-ntfs.$$ ]; then
+  L=$(tr '\n' ' ' < /tmp/winlux-steam-ntfs.$$)
+  notify-send -i steam "WINLUX" "Steam-könyvtár Windows-lemezen beállítva: $L– a játékok így rendesen indulnak." 2>/dev/null || true
+fi
+rm -f /tmp/winlux-steam-ntfs.$$
+exit 0

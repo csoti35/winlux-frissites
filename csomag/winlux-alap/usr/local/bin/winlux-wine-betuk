@@ -1,0 +1,8 @@
+#!/bin/bash
+# A Wine-ban a D:, E:, F: ... a valódi meghajtókat jelenti (mint Windowson)
+[ -d "$HOME/.wine/dosdevices" ] || exit 0
+for m in /mnt/?; do
+  mountpoint -q "$m" || continue
+  l=$(basename "$m" | tr 'A-Z' 'a-z'); case "$l" in c|z) continue;; esac
+  ln -sfn "$m" "$HOME/.wine/dosdevices/$l:"
+done

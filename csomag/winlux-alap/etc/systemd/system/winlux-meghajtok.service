@@ -1,0 +1,9 @@
+[Unit]
+Description=WINLUX: allando meghajtohelyek
+After=local-fs.target
+Before=display-manager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/winlux-meghajtok
+[Install]
+WantedBy=multi-user.target

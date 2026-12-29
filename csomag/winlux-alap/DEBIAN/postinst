@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+  # WINLUX Telepítő: dupla kattintásra ez nyissa meg a telepíthető fájlokat
+  python3 - /etc/xdg/mimeapps.list <<'PY' || true
+import sys, os
+p = sys.argv[1]
+mimes = ["application/vnd.debian.binary-package", "application/x-deb", "application/vnd.appimage",
+         "application/x-iso9660-appimage", "application/vnd.flatpak.ref", "application/x-shellscript"]
+lines = open(p).read().splitlines() if os.path.exists(p) else []
+lines = [l for l in lines if l.split("=")[0] not in mimes]
+if "[Default Applications]" not in lines:
+    lines += ["", "[Default Applications]"]
+i = lines.index("[Default Applications]") + 1
+for m in mimes:
+    lines.insert(i, f"{m}=winlux-telepito.desktop")
+open(p, "w").write("\n".join(lines).strip() + "\n")
+PY
+  systemctl daemon-reload 2>/dev/null || true
+  udevadm control --reload 2>/dev/null || true
+  udevadm trigger --subsystem-match=usb --action=change 2>/dev/null || true
+  # A billentyűzet-beállítások (modprobe) a következő indításkor élnek
+  if command -v update-initramfs >/dev/null && [ ! -e /run/live/medium ]; then
+    update-initramfs -u >/dev/null 2>&1 || true
+  fi
+  update-desktop-database -q /usr/share/applications 2>/dev/null || true
+fi
+exit 0

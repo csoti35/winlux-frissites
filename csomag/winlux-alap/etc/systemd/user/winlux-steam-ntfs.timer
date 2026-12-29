@@ -1,0 +1,7 @@
+[Unit]
+Description=WINLUX: Steam-konyvtarak NTFS-lemezen (idozito)
+[Timer]
+OnStartupSec=20s
+OnUnitActiveSec=5min
+[Install]
+WantedBy=timers.target

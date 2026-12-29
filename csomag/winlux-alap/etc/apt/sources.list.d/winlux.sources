@@ -1,0 +1,6 @@
+# WINLUX saját frissítései (a WINLUX alapcsomag hozza létre – ne töröld)
+Types: deb
+URIs: https://csoti35.github.io/winlux-frissites
+Suites: stabil
+Components: main
+Signed-By: /usr/share/keyrings/winlux-frissites.gpg

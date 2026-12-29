@@ -1,0 +1,5 @@
+[Unit]
+Description=WINLUX: Steam-konyvtarak NTFS-lemezen
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/winlux-steam-ntfs

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Minden indításkor: a felcímkézett NTFS adatlemezek állandó helyre kerülnek (/mnt/CÍMKE)
+grep -q 'boot=live' /proc/cmdline && exit 0
+U1=$(awk -F: '$3>=1000 && $3<60000{print $3; exit}' /etc/passwd); [ -n "$U1" ] || exit 0
+G1=$(awk -F: -v u="$U1" '$3==u{print $4}' /etc/passwd)
+lsblk -rno UUID,LABEL,FSTYPE | while read -r U LB FS; do
+  [ "$FS" = ntfs ] && [ -n "$U" ] && [ -n "$LB" ] || continue
+  L=$(printf '%b' "$LB" | tr -cd 'A-Za-z0-9_-')
+  [ -n "$L" ] || continue
+  printf '%b' "$LB" | grep -qiE 'windows|recovery|helyre|system|reserved|rendszer' && continue
+  grep -q "UUID=$U " /etc/fstab && continue
+  mkdir -p "/mnt/$L"
+  echo "UUID=$U /mnt/$L ntfs3 uid=$U1,gid=$G1,umask=022,windows_names,nofail,x-gvfs-show,x-gvfs-name=$L 0 0" >> /etc/fstab
+  D=$(lsblk -rno PATH,UUID | awk -v u="$U" '$2==u{print $1}')
+  for m in $(lsblk -rno MOUNTPOINTS "$D"); do umount "$(printf '%b' "$m")" 2>/dev/null || true; done
+  mount "/mnt/$L" 2>/dev/null || true
+done
+systemctl daemon-reload 2>/dev/null || true

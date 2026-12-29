@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WINLUX Telepítő
+Comment=Programok telepítése dupla kattintással
+Exec=/usr/local/bin/winlux-telepito %f
+Icon=system-software-install
+Terminal=false
+NoDisplay=true
+MimeType=application/vnd.debian.binary-package;application/x-deb;application/vnd.appimage;application/x-iso9660-appimage;application/vnd.flatpak.ref;application/x-shellscript;

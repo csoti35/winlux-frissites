@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=WINLUX Wine meghajtók
+Exec=/usr/local/bin/winlux-wine-betuk
+NoDisplay=true
+X-KDE-autostart-phase=2

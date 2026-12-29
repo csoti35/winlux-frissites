@@ -1,0 +1,27 @@
+#!/bin/bash
+# WINLUX: ha egy Windows-lemez (D:, E: ...) jelen van, de nem nyílt meg, magyarul szólunk.
+grep -q 'boot=live' /proc/cmdline && exit 0
+sleep 15
+H=""
+while read -r dev mp fs opts rest; do
+  [ "$fs" = ntfs3 ] || continue
+  case "$opts" in *x-gvfs-name=*) ;; *) continue;; esac
+  u=${dev#UUID=}; [ -e "/dev/disk/by-uuid/$u" ] || continue
+  mountpoint -q "$mp" && continue
+  H="$H ${mp#/mnt/}:"
+done < <(grep -vE '^\s*#' /etc/fstab)
+[ -n "$H" ] || exit 0
+MSG="Ezek a meghajtók most nem nyíltak meg:$H
+
+Ennek szinte mindig a Windows „gyors rendszerindítás” funkciója az oka: ilyenkor a Windows nem áll le teljesen, és zárolva hagyja a lemezeit.
+
+Így kapcsold ki (egyszer kell, Windowsban):
+1. Vezérlőpult → Energiagazdálkodási lehetőségek
+2. Bal oldalt: „A főkapcsoló funkciójának megadása”
+3. „A jelenleg nem elérhető beállítások módosítása”
+4. Vedd ki a pipát: „Gyors rendszerindítás bekapcsolása”
+5. Módosítások mentése
+
+Gyors megoldás most: indítsd el a Windowst, és a Leállításra kattintás közben tartsd nyomva a Shift gombot. Utána a WINLUX-ban újra megjelennek a meghajtók."
+kdialog --title "WINLUX – a meghajtó nem nyílt meg" --sorry "$MSG" 2>/dev/null \
+  || notify-send -i drive-harddisk "WINLUX – a meghajtó nem nyílt meg" "$MSG" 2>/dev/null || true

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=WINLUX meghajtó-figyelő
+Exec=/usr/local/bin/winlux-gyorsinditas
+NoDisplay=true
+X-KDE-autostart-phase=2

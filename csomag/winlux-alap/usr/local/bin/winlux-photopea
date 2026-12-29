@@ -1,0 +1,6 @@
+#!/bin/sh
+# Photopea: Photoshop-szerű képszerkesztő, böngészőben (internet kell hozzá)
+U=https://www.photopea.com
+command -v google-chrome >/dev/null && exec google-chrome --app=$U
+command -v brave-browser >/dev/null && exec brave-browser --app=$U
+exec xdg-open $U

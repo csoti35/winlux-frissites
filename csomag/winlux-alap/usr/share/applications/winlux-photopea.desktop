@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Photopea
+GenericName=Képszerkesztő (Photoshop-szerű)
+Comment=Photoshop-szerű képszerkesztő – .psd fájlokat is megnyit (internet kell hozzá)
+Exec=/usr/local/bin/winlux-photopea
+Icon=applications-graphics
+Categories=Graphics;RasterGraphics;
+Terminal=false
