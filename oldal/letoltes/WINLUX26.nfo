@@ -25,7 +25,7 @@
   Indítás ......... UEFI + régi BIOS, Secure Boot támogatással
 
   SHA-256 ellenőrzőkód:
-  440decec299e18b6094c41ba013b706916343c5eacf0d93ac3adeafc5fcb1544
+  f9b16b49f4aa7723c8136fc99c4bd63af7981258034807fd8316c974bcaff158
 
   Ellenőrzés Windowson (PowerShell):
     Get-FileHash .\WINLUX26-1.0-amd64.iso -Algorithm SHA256
@@ -127,6 +127,7 @@
 
   Fájlok és képek
    · Dolphin és Double Commander (Total Commander-szerű)
+     – a Kukával és a Saját mappával együtt az asztalon
    · Gwenview (képnézegető, mint a Fotók) · KolourPaint (mint a Paint)
    · Okular (PDF) · Ark (ZIP, RAR, 7z) · Spectacle (képernyőkép)
    · Lemezek és pendrive-ok automatikus csatolása – jelszó nélkül
