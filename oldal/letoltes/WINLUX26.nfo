@@ -1,0 +1,271 @@
+
+ ██╗    ██╗██╗███╗   ██╗██╗     ██╗   ██╗██╗  ██╗    ██████╗  ██████╗
+ ██║    ██║██║████╗  ██║██║     ██║   ██║╚██╗██╔╝    ╚════██╗██╔════╝
+ ██║ █╗ ██║██║██╔██╗ ██║██║     ██║   ██║ ╚███╔╝      █████╔╝███████╗
+ ██║███╗██║██║██║╚██╗██║██║     ██║   ██║ ██╔██╗     ██╔═══╝ ██╔═══██╗
+ ╚███╔███╔╝██║██║ ╚████║███████╗╚██████╔╝██╔╝ ██╗    ███████╗╚██████╔╝
+  ╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝    ╚══════╝ ╚═════╝
+
+            ── Egy rendszer · Két profil · Gamer & Irodai ──
+                 Windows-szerű Linux, magyaroknak, magyarul
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                          KIADÁSI ADATOK                                ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  Név ............. WINLUX 26  (1.0)
+  Fájl ............ WINLUX26-1.0-amd64.iso
+  Méret ........... 2,8 GB
+  Megjelenés ...... 2026. december 27.
+  Alap ............ Debian 13 „trixie” (stabil)
+  Kernel .......... Linux 6.12 LTS
+  Asztal .......... KDE Plasma 6 (Wayland)
+  Telepítő ........ Calamares, magyar nyelven
+  Architektúra .... 64 bites (amd64)
+  Indítás ......... UEFI + régi BIOS, Secure Boot támogatással
+
+  SHA-256 ellenőrzőkód:
+  440decec299e18b6094c41ba013b706916343c5eacf0d93ac3adeafc5fcb1544
+
+  Ellenőrzés Windowson (PowerShell):
+    Get-FileHash .\WINLUX26-1.0-amd64.iso -Algorithm SHA256
+  Ellenőrzés Linuxon:
+    sha256sum WINLUX26-1.0-amd64.iso
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                       MI A WINLUX 26?                                  ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  A WINLUX 26 olyan Linux rendszer, ami úgy néz ki és úgy működik, ahogy
+  egy Windows-felhasználó megszokta: tálca alul, Start gomb balra,
+  asztal ikonokkal, jobb klikkes menük. Alatta viszont a sziklaszilárd
+  Debian dolgozik: ingyenes, vírusmentes, reklámmentes, nem kémkedik.
+
+  Telepítéskor két profil közül lehet választani:
+
+   ► GAMER   – játékra hangolva: Steam, Proton, Wine, .exe indítás
+   ► IRODAI  – munkára hangolva: LibreOffice, levelezés, PDF, szkenner
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                     RENDSZERKÖVETELMÉNYEK                              ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  Processzor ...... 64 bites (Intel vagy AMD)
+  Memória ......... legalább 4 GB, ajánlott 8 GB (Gamerhez 16 GB)
+  Lemez ........... legalább 40 GB szabad hely
+  Videókártya ..... Intel / AMD / NVIDIA (az NVIDIA meghajtó magától
+                    települ, ha a gépben NVIDIA kártya van)
+  Internet ........ a telepítés alatt erősen ajánlott (Chrome, Brave,
+                    RustDesk, Proton-GE, Heroic, Discord innen töltődik)
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                         TELEPÍTÉS                                      ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  1. PENDRIVE KÉSZÍTÉSE (legalább 8 GB)
+     – Rufus:  válaszd ki az ISO-t → „Indítás”. Ha rákérdez, válaszd a
+               „Írás DD módban” lehetőséget.
+     – Ventoy: telepítsd a Ventoyt a pendrive-ra, és egyszerűen másold
+               rá az ISO fájlt.
+     FIGYELEM: a pendrive tartalma törlődik!
+
+  2. INDÍTÁS A PENDRIVE-RÓL
+     Bekapcsoláskor nyomd a gép bootmenü-gombját (gyakran F12, F11, F8
+     vagy Esc), és válaszd a pendrive-ot. A menüben:
+       ► WINLUX 26                  – normál indítás
+       ► Biztonságos grafika        – ha a normál indításnál fekete
+                                      képernyő vagy hibás kép jön
+
+  3. A LIVE RENDSZER
+     Telepítés nélkül, kipróbálásra elindul a teljes asztal.
+     Felhasználó: user   ·   Jelszó: live
+
+  4. A TELEPÍTŐ („WINLUX 26 telepítése” ikon az asztalon)
+     Üdvözöljük → Helyszín → Billentyűzet → Kiadásválasztás → Partíciók
+     → Felhasználók → Összefoglalás → Telepítés → Befejezés
+
+     ► Kiadásválasztás: itt döntesz, GAMER vagy IRODAI legyen a gép.
+     ► Partíciók: a „Következő” gomb addig szürke, amíg nem jelölsz
+       ki egy lehetőséget!
+         – „Lemez törlése”      → az egész lemez a WINLUX-é lesz
+         – „Meglévő mellé”      → Windows mellé telepít (kettős indítás)
+     ► Ha a gépen Windows is van, indításkor 5 másodpercig választhatsz;
+       egyébként a gép menü nélkül, egyenesen a WINLUX-ba indul.
+
+  5. ELSŐ INDULÁS
+     Az első bejelentkezéskor a WINLUX magától beállítja a témát, a
+     tálcát és a hátteret – egyszer egy pillanatra újratöltődik a tálca.
+     Ez normális, csak az első alkalommal történik meg.
+
+     MONITOR: a WINLUX minden monitort a saját ajánlott módjára állít
+     (általában 60 Hz) – így szép, villanásmentes az indulás. 120/144 Hz
+     játékhoz: Rendszerbeállítások → Kijelző és monitor → Frissítési
+     frekvencia. Magasabb frekvencián induláskor a monitor pár
+     másodpercig sötét, amíg átkapcsol – ilyenkor a WINLUX indulókép
+     rövidebben látszik. Ez a monitor sajátja, nem hiba.
+
+  6. VIDEÓKÁRTYA
+     · NVIDIA: a meghajtó telepítéskor magától felkerül (valódi gépen
+       tesztelve: GeForce RTX 4060).
+     · AMD és Intel: a meghajtó gyárilag benne van, nincs teendő.
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                   MINDKÉT PROFILBAN BENNE VAN                          ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  Megjelenés
+   · Villanásmentes indulás: WINLUX kép → folyamatos csík → asztal
+   · Egyedi WINLUX tálca és háttér (neon W, robot és pingvin)
+   · Magyar bemutató diák a telepítés alatt, sólymos üdvözlőkép
+   · WINLUX konzol saját logóval
+
+  Internet és kommunikáció
+   · Google Chrome (alapértelmezett), Brave, Firefox
+   · Reklámblokkoló: uBlock Origin Lite a Chrome-ban, uBlock a
+     Firefoxban, a Brave-ben gyárilag van
+   · Thunderbird magyarul · RustDesk távsegítség · KDE Connect (telefon)
+
+  Fájlok és képek
+   · Dolphin és Double Commander (Total Commander-szerű)
+   · Gwenview (képnézegető, mint a Fotók) · KolourPaint (mint a Paint)
+   · Okular (PDF) · Ark (ZIP, RAR, 7z) · Spectacle (képernyőkép)
+   · Lemezek és pendrive-ok automatikus csatolása – jelszó nélkül
+   · WINLUX Kézikönyv a Start menüben
+   · Elisa zenelejátszó · GIMP 3 képszerkesztő
+   · Photopea – Photoshop-szerű szerkesztő (.psd), böngészőben
+   · A Windows-lemezek mindig ugyanott: /mnt/D, /mnt/E, /mnt/F ...
+     (a Steam-könyvtárak így soha nem „vesznek el”)
+   · WINLUX Telepítő: .deb, .AppImage, .flatpakref telepítése
+     dupla kattintással, mint Windowson (AppImage: meghajtó választható)
+
+  Média
+   · VLC és minden fontosabb kodek
+
+  Biztonság és karbantartás
+   · Tűzfal bekapcsolva (kívülről semmi nem jön be, kifelé minden megy)
+     Beállítás: Rendszerbeállítások → Wi-Fi és internet → Tűzfal
+   · Automatikus biztonsági frissítések
+   · WINLUX saját frissítései a Discoverben, mint a Windows Update
+   · Timeshift – rendszer-visszaállítási pont, mint a Windowsban
+   · zram – gyorsabb gép kevés memóriával is
+   · Nincs zavaró automatikus képernyőzár és elalvás
+
+  Nyomtatás
+   · CUPS + HP nyomtatók (hplip)
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                        GAMER PROFIL                                    ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  Start gomb: „W INLUX” – a W ikon és a felirat együtt adja ki a nevet.
+
+   · Steam + Proton-GE (a legfrissebb, telepítéskor töltődik le)
+   · ProtonPlus – Proton-verziók kezelése egy kattintással
+   · Heroic Games Launcher – Epic Games és GOG
+   · Lutris · Wine (32 + 64 bit) · Winetricks
+   · .exe FÁJLOK INDÍTÁSA DUPLA KATTINTÁSSAL, akár egy Windows-os
+     meghajtóról is. Jobb klikk → asztali parancsikon is készíthető.
+   · DXVK + VKD3D + Visual C++ – az első bejelentkezéskor magától
+     feltelepül, így a Windows-os játékok képe szép, világos és gyors
+   · GameMode · CoreCtrl (videókártya)
+   · MangoHud (FPS-kijelzés) – alapból kikapcsolva; ha egy játéknál
+     kell: Steam → Tulajdonságok → Indítási opciók: mangohud %command%
+   · Discord · OBS Studio (felvétel, stream) · Kdenlive (videóvágás)
+   · Microsoft betűtípusok, Vulkan, Mesa
+   · Wine-ban a D:, E:, F: ... a valódi meghajtók – a Windowsos
+     telepítőkben kiválasztható, hova kerüljön a program
+   · SONiX/AVAX-féle (Apple-nek álcázott) billentyűzetek javítva:
+     0/í gomb a helyén, elalvás után magától visszacsatlakozik
+   · Steam-könyvtár Windows-lemezen (D:, E:) is működik: a Proton
+     compatdata mappáját a WINLUX magától Linuxos lemezre teszi
+
+  Tipp: ha egy új, nagy játék (.exe) a sima Wine-nal összeomlik:
+        Steam → Játék hozzáadása → Nem Steames játék hozzáadása →
+        az .exe kiválasztása → Tulajdonságok → Kompatibilitás →
+        GE-Proton. Bármilyen .exe-vel működik, nem csak Steamessel.
+  Tipp: ha egy .exe nem indul, töröld a Wine-mappát, és próbáld újra:
+        Konsole → rm -rf ~/.wine
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                        IRODAI PROFIL                                   ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  Start gomb: „WINLUX”
+
+   · LibreOffice magyarul: Writer, Calc, Impress, Draw, Base, Math
+     (megnyitja és menti a Word, Excel és PowerPoint fájlokat)
+   · Magyar helyesírás-ellenőrzés és elválasztás
+   · Thunderbird levelező · Firefox ESR magyarul
+   · PDF-rendező (PDF oldalak egyesítése, forgatása, törlése)
+   · Skanlite (szkennelés) · KeePassXC (jelszókezelő)
+   · Microsoft betűtípusok (Arial, Times New Roman, Verdana stb.)
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                    ISMERT APRÓSÁGOK · 26.1 TERVEK                      ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  · Windows „gyors rendszerindítás” mellett a Windows-lemezek nem
+    nyílnak meg – a WINLUX ilyenkor magyarul szól és leírja a teendőt.
+  · Indításkor egy pillanatra megjelenhet egy zöld „[ OK ]” sor.
+  · A Chrome az első indításkor kéri a reklámblokkoló bekapcsolását –
+    egyszer a „Bekapcsolás” gombra kell kattintani.
+  · Valódi gépen (főleg NVIDIA + HDMI monitor) a Linux betöltése alatt
+    pár másodpercig fekete a kép, a WINLUX kép a csíkkal a végén jön.
+
+  A 26.1-be tervezve:
+  · Újabb kernel (7.x), amint az NVIDIA-meghajtó támogatja
+  · WINLUX AI – saját, helyben futó magyar asszisztens (Luxi)
+  · Felhőmentés (Google Drive / OneDrive) magyar varázslóval
+  · Magyar levélértesítő a tálcán
+  · Még simább első indulás
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                    KÖZÖS MUNKA · KÉSZÍTŐK                              ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  A WINLUX 26 egy ember és egy mesterséges intelligencia közös munkája –
+  két alkotótárs, akik egymás ötleteiből építkeztek.
+
+  ► CSÓTI – ötletgazda, tervező, tesztelő
+    Ő álmodta meg a WINLUX-ot, és ő határozta meg, milyen legyen:
+    Windows-szerű, magyar, Gamer és Irodai profillal. Ő építette a
+    gépeket, futtatta a parancsokat, és számtalanszor tesztelte a
+    telepítést BIOS-szal, UEFI-vel, mindkét profillal, videóra véve
+    minden indulást. Az ő ötletei: a .exe indítás dupla kattintással,
+    a Proton, a Kdenlive és az OBS a Gamerbe, a felhő, a NumLock, az
+    automatikus lemezcsatolás – és a „W INLUX” Start gomb.
+    Ő vette észre azt is, amit csak egy nagyon figyelmes szem lát:
+    a kép fél képpontos ugrását, a villanást, a hiányzó feliratot.
+
+  ► CLAUDE (Anthropic MI) – tervező, programozó, elemző
+    Az MI tervezte a rendszer felépítését, írta a szkripteket és a
+    beállításokat, és képkockánként elemezte az indulási videókat,
+    hogy egyetlen fekete képkocka se maradjon az asztal előtt. Az ő
+    javaslatai: a tűzfal, a reklámblokkoló, a képnézegető és a Paint,
+    a zram, a tálca beállítása profil szerint, a tiszta menü.
+
+  A munka módja Csóti szavaival: „Te vagy az ész, én a kéz.”
+  De az igazság az, hogy mindketten hoztunk észt is, és ötletet is.
+  Ezért van a háttérképen a pingvin mellett egy robot is. :)
+
+  Sok éjszaka, sok ISO, sok teszt – és egy közös cél:
+  a lehető legjobb magyar, Windows-szerű Linux.
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                          JOGI MEGJEGYZÉS                               ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+  A WINLUX 26 a Debian GNU/Linuxra épül, és szabad szoftverekből áll,
+  amelyek a saját licencük (GPL és más szabad licencek) alatt
+  terjeszthetők. A Chrome, a Steam és a Microsoft betűtípusok saját
+  licenccel rendelkeznek, és a gyártóik hivatalos forrásaiból
+  települnek. A WINLUX független projekt: nem a Microsoft, a Debian
+  vagy a KDE terméke, és nem áll kapcsolatban velük. A „Windows” a
+  Microsoft Corporation védjegye.
+
+  A rendszert mindenki saját felelősségére használja. Telepítés előtt
+  mindig készíts mentést a fontos adataidról!
+
+══════════════════════════════════════════════════════════════════════════
+                  WINLUX 26 · 2026 · Csóti & Claude
+══════════════════════════════════════════════════════════════════════════

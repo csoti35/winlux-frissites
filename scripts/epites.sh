@@ -44,5 +44,9 @@ fi
 cp kulcs.asc "$OUT/kulcs.asc"
 cp "$OUT/pool/main/$DEB" "$OUT/winlux-frissites-bekapcsolasa.deb"
 sed "s/@VERSION@/$VER/g" oldal/index.html > "$OUT/index.html"
+# Letölthető leírások (Kézikönyv, NFO) – a torrenthez és a weboldalhoz
+mkdir -p "$OUT/letoltes"
+cp csomag/winlux-alap/usr/share/doc/winlux/WINLUX-26-Kezikonyv.pdf "$OUT/letoltes/WINLUX-26-Kezikonyv.pdf"
+cp oldal/letoltes/* "$OUT/letoltes/"
 touch "$OUT/.nojekyll"
 echo "KÉSZ: $DEB"
