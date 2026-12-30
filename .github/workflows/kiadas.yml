@@ -28,6 +28,9 @@ jobs:
         run: |
           if [ -z "$WINLUX_GPG_KEY" ]; then echo "::error::Hiányzik a WINLUX_GPG_KEY titok (Settings → Secrets and variables → Actions)"; exit 1; fi
           printf '%s\n' "$WINLUX_GPG_KEY" | gpg --batch --import
+          # A nyilvános kulcsot a titkosból állítjuk elő, így mindig a kettő összetartozik
+          gpg --armor --export > kulcs.asc
+          gpg --list-keys --with-colons | grep '^fpr' | head -1
       - name: Tároló építése
         env:
           BUILD_NUMBER: ${{ github.run_number }}

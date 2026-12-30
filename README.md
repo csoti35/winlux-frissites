@@ -13,7 +13,6 @@ a WINLUX-os gépek a **Discoverben** (Szoftverközpont) kapják meg a WINLUX saj
 | `csomag/winlux-alap/` | A **WINLUX alapcsomag** tartalma – pontosan úgy, ahogy a gépen lesz (`/usr/...`, `/etc/...`) |
 | `csomag/winlux-alap/DEBIAN/` | A csomag leírása (`control.in`) és a telepítés utáni lépések (`postinst`) |
 | `csomag/VERSION` | A fő verziószám (pl. `26.1`) – a kiadás sorszáma automatikusan hozzájön |
-| `kulcs.asc` | A WINLUX **nyilvános** aláíró kulcsa |
 | `scripts/epites.sh` | A tároló felépítése (csomag, index, aláírás) |
 | `.github/workflows/kiadas.yml` | Minden változtatásnál magától lefut, aláírja és kiteszi a frissítést |
 
@@ -26,6 +25,6 @@ a WINLUX-os gépek a **Discoverben** (Szoftverközpont) kapják meg a WINLUX saj
 ## Biztonság
 
 A frissítéseket a `WINLUX_GPG_KEY` titkos kulcs írja alá (Settings → Secrets and variables → Actions).
-A titkos kulcs **csak** ott és Csóti gépén van – a tárolóban csak a nyilvános kulcs (`kulcs.asc`) található.
+A titkos kulcs **csak** ott és Csóti gépén van – a nyilvános kulcsot (`kulcs.asc`) a kiadás minden alkalommal a titkosból állítja elő, és kiteszi az oldalra.
 
 WINLUX 26 · Csóti & Claude
