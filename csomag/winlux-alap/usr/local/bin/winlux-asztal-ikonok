@@ -1,0 +1,39 @@
+#!/bin/bash
+# WINLUX: Kuka, Saját mappa és Double Commander ikon az asztalra – felhasználónként egyszer.
+# Ha valaki letörli őket, nem tesszük vissza. Ami már ott van, azt nem duplázzuk.
+JEL="$HOME/.config/winlux-asztal-ikonok.kesz"
+[ -e "$JEL" ] && exit 0
+command -v xdg-user-dirs-update >/dev/null && xdg-user-dirs-update 2>/dev/null
+A="$(xdg-user-dir DESKTOP 2>/dev/null)"
+if [ -z "$A" ] || [ "$A" = "$HOME" ]; then
+  if [ -d "$HOME/Asztal" ]; then A="$HOME/Asztal"; else A="$HOME/Desktop"; fi
+fi
+mkdir -p "$A"
+van(){ grep -qs -e "$1" "$A"/*.desktop 2>/dev/null; }
+
+van 'trash:/' || cat > "$A/kuka.desktop" <<D
+[Desktop Entry]
+Type=Link
+Name=Kuka
+Icon=user-trash-full
+EmptyIcon=user-trash
+URL=trash:/
+D
+
+van "URL=file://$HOME\$" || van 'Icon=user-home' || cat > "$A/sajat-mappa.desktop" <<D
+[Desktop Entry]
+Type=Link
+Name=Saját mappa
+Icon=user-home
+URL=file://$HOME
+D
+
+if ! van 'doublecmd'; then
+  for f in /usr/share/applications/doublecmd.desktop /usr/share/applications/doublecmd*.desktop; do
+    [ -f "$f" ] && { cp "$f" "$A/double-commander.desktop"; break; }
+  done
+fi
+
+chmod +x "$A"/kuka.desktop "$A"/sajat-mappa.desktop "$A"/double-commander.desktop 2>/dev/null
+mkdir -p "$HOME/.config" && touch "$JEL"
+exit 0

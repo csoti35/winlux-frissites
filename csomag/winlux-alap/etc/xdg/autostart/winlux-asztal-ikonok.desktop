@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=WINLUX asztali ikonok
+Exec=/usr/local/bin/winlux-asztal-ikonok
+NoDisplay=true
+X-KDE-autostart-phase=1
