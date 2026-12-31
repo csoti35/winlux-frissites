@@ -25,7 +25,7 @@
   Indítás ......... UEFI + régi BIOS, Secure Boot támogatással
 
   SHA-256 ellenőrzőkód:
-  f9b16b49f4aa7723c8136fc99c4bd63af7981258034807fd8316c974bcaff158
+  4345df4239c17344de62831797e7709ebf454d40ffdcef387536d6c97a8b2be4
 
   Ellenőrzés Windowson (PowerShell):
     Get-FileHash .\WINLUX26-1.0-amd64.iso -Algorithm SHA256
@@ -163,7 +163,7 @@
    · Steam + Proton-GE (a legfrissebb, telepítéskor töltődik le)
    · ProtonPlus – Proton-verziók kezelése egy kattintással
    · Heroic Games Launcher – Epic Games és GOG
-   · Lutris · Wine (32 + 64 bit) · Winetricks
+   · Lutris · Wine 11 (32 + 64 bit, WineHQ) · Winetricks – FL Studio is fut
    · .exe FÁJLOK INDÍTÁSA DUPLA KATTINTÁSSAL, akár egy Windows-os
      meghajtóról is. Jobb klikk → asztali parancsikon is készíthető.
    · DXVK + VKD3D + Visual C++ – az első bejelentkezéskor magától
