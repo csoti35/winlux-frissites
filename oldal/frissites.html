@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WINLUX frissítések</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif;background:#060b1d;color:#dbe6ff;line-height:1.55}
+ main{max-width:720px;margin:0 auto;padding:48px 22px}
+ h1{color:#fff;margin:0 0 6px} .sub{color:#8fa6d6;margin:0 0 32px}
+ .box{background:#0d1630;border:1px solid #1f3466;border-radius:14px;padding:22px 24px;margin:18px 0}
+ a.btn{display:inline-block;background:#3aa0ff;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+ code{background:#020617;padding:2px 6px;border-radius:6px;color:#9ff0c0}
+ small{color:#7f93bd}
+</style></head><body><main>
+<h1>WINLUX frissítések</h1>
+<p class="sub">A WINLUX 26 saját javításai – úgy, mint a Windows Update.</p>
+<div class="box">
+ <h2>Bekapcsolás (egyszer kell)</h2>
+ <p>Ha a WINLUX-odon még nincs bekapcsolva a WINLUX-frissítés: töltsd le ezt a fájlt, és kattints rá duplán. A WINLUX Telepítő felteszi, és onnantól a frissítések a <b>Discoverben</b> (Szoftverközpont) jelennek meg.</p>
+ <p><a class="btn" href="winlux-frissites-bekapcsolasa.deb">WINLUX frissítés bekapcsolása</a></p>
+ <small>Jelenlegi változat: @VERSION@</small>
+</div>
+<div class="box">
+ <h2>Terminálból</h2>
+ <p><code>wget -q https://csoti35.github.io/winlux-frissites/winlux-frissites-bekapcsolasa.deb -O /tmp/w.deb &amp;&amp; sudo apt install /tmp/w.deb</code></p>
+ <p>Frissítés később: Discover → Frissítések, vagy <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></p>
+</div>
+<div class="box">
+ <h2>Biztonság</h2>
+ <p>A tárolót digitális aláírás védi: a gépek csak a WINLUX kulcsával aláírt frissítést fogadják el. Nyilvános kulcs: <a href="kulcs.asc" style="color:#7cc4ff">kulcs.asc</a></p>
+</div>
+<p><a href="./" style="color:#7cc4ff">← Vissza a letöltési oldalra</a></p>
+<p><small>WINLUX 26 · Csóti &amp; Claude</small></p>
+</main></body></html>

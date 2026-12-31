@@ -1,0 +1,30 @@
+{
+  "cim": "WINLUX 26",
+  "alcim": "Ingyenes, magyar rendszer – úgy néz ki és úgy működik, mint a Windows, de Linux a szíve.",
+  "verzio": "WINLUX26-1.0",
+  "datum": "2026-12-31",
+  "meret": "3,3 GB",
+  "sha256": "",
+  "magnet": "",
+  "torrent": "",
+  "kezikonyv": "letoltes/WINLUX-26-Kezikonyv.pdf",
+  "kozlemeny": "",
+  "ujdonsagok": [
+    "Új Wine 11 – az FL Studio és a Windowsos programok jobban futnak",
+    "Frissítések maguktól a Discoverben, mint a Windows Update",
+    "Nagy letöltés vagy másolás közben sem fagy le a gép",
+    "Gyors kijelentkezés és leállítás",
+    "Kuka, Saját mappa és Double Commander az asztalon",
+    "Új, éles WINLUX 26 bejelentkező képernyő",
+    "AVAX/SONiX billentyűzet: elalvás után magától visszacsatlakozik"
+  ],
+  "jellemzok": [
+    "Teljesen ingyenes – nincs licenckulcs, nincs aktiválás",
+    "Magyar telepítő, Windows mellé is telepíthető",
+    "Gamer és Irodai változat egy lemezen",
+    "Steam + Proton: a Windowsos játékok nagy része megy",
+    ".exe programok dupla kattintással",
+    "A Windowsos lemezeid (D:, E:, F:…) maguktól megjelennek",
+    "Luxi és Alex – beépített magyar AI-segítők"
+  ]
+}

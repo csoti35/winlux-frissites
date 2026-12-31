@@ -49,7 +49,10 @@ fi
 # 4) Nyilvános kulcs, bekapcsoló csomag, kezdőlap
 cp kulcs.asc "$OUT/kulcs.asc"
 cp "$OUT/pool/main/$DEB" "$OUT/winlux-frissites-bekapcsolasa.deb"
-sed "s/@VERSION@/$VER/g" oldal/index.html > "$OUT/index.html"
+sed "s/@VERSION@/$VER/g" oldal/frissites.html > "$OUT/frissites.html"
+# Letöltési oldal + admin + adatok (az admin oldal az adatok.json-t szerkeszti a GitHubon)
+cp oldal/index.html oldal/admin.html oldal/adatok.json "$OUT/"
+mkdir -p "$OUT/kep" && cp oldal/kep/* "$OUT/kep/"
 # Letölthető leírások (Kézikönyv, NFO) – a torrenthez és a weboldalhoz
 mkdir -p "$OUT/letoltes"
 cp csomag/winlux-alap/usr/share/doc/winlux/WINLUX-26-Kezikonyv.pdf "$OUT/letoltes/WINLUX-26-Kezikonyv.pdf"
