@@ -24,5 +24,16 @@ PY
     update-initramfs -u >/dev/null 2>&1 || true
   fi
   update-desktop-database -q /usr/share/applications 2>/dev/null || true
+  update-desktop-database -q /usr/local/share/applications 2>/dev/null || true
+  # Nagy letöltések: kis adagokban írás (azonnal él)
+  sysctl -q -p /etc/sysctl.d/90-winlux-nagy-letoltes.conf 2>/dev/null || true
+  # A kézzel felvett WineHQ-tároló helyett a WINLUX-é él (ne legyen kétszer)
+  for f in /etc/apt/sources.list.d/winehq-*.sources /etc/apt/sources.list.d/winehq*.list; do
+    [ -e "$f" ] && rm -f "$f"
+  done
+  # Új Wine: a háttérben, indítás után áll át (a csomagkezelő itt foglalt, ezért nem most)
+  if [ ! -e /run/live/medium ] && [ -d /run/systemd/system ]; then
+    systemctl start winlux-wine11.timer 2>/dev/null || true
+  fi
 fi
 exit 0

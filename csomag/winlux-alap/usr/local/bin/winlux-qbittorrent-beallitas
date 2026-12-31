@@ -1,0 +1,17 @@
+#!/bin/bash
+# WINLUX: a meglévő qBittorrent-beállításokba egyszer beírja a biztonságos lemezkezelést
+# (POSIX-mód, nincs hely-előfoglalás) – hogy a nagy letöltések ne fagyasszák le a gépet.
+C="$HOME/.config/qBittorrent/qBittorrent.conf"; JEL="$HOME/.config/winlux-qbittorrent.kesz"
+[ -e "$JEL" ] && exit 0
+[ -f "$C" ] || { mkdir -p "$HOME/.config"; touch "$JEL"; exit 0; }
+pgrep -u "$USER" -x qbittorrent >/dev/null && exit 0
+python3 - "$C" <<'PY'
+import sys,re
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+for k,v in (("DiskIOType","Posix"),("Preallocation","false")):
+    s=re.sub(r'(?m)^Session\\%s=.*\n'%k,'',s)
+    if '[BitTorrent]\n' in s: s=s.replace('[BitTorrent]\n','[BitTorrent]\nSession\\%s=%s\n'%(k,v),1)
+    else: s+='\n[BitTorrent]\nSession\\%s=%s\n'%(k,v)
+open(p,'w',encoding='utf-8').write(s)
+PY
+touch "$JEL"

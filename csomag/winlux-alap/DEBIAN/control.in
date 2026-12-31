@@ -11,4 +11,6 @@ Description: WINLUX 26 alapcsomag és frissítései
  A WINLUX saját javításai és kiegészítései: WINLUX Telepítő (dupla kattintásos
  telepítés), állandó meghajtóhelyek (/mnt/D, /mnt/E ...) és Wine-meghajtók,
  Steam-javítás Windows-lemezekhez, gyorsindítás-figyelő, SONiX/AVAX billentyűzet-
- javítások, WINLUX Kézikönyv, Photopea – és a WINLUX frissítési csatornája.
+ javítások, WINLUX Kézikönyv, Photopea, új Wine (WineHQ) és friss winetricks,
+ nagy letöltéseknél sem akadó lemezírás, gyors leállítás, biztonságos qBittorrent-
+ beállítások – és a WINLUX frissítési csatornája.

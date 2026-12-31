@@ -1,0 +1,15 @@
+#!/bin/bash
+# WINLUX: átállás a WineHQ-féle új Wine-ra (egyszer, a háttérben, internet kell hozzá).
+# A régi Debian-Wine helyére a WineHQ stabil Wine kerül; a Windowsos programok és beállítások megmaradnak.
+JEL=/var/lib/winlux/wine11.kesz
+[ -e "$JEL" ] && exit 0
+[ -e /run/live/medium ] && exit 0
+mkdir -p /var/lib/winlux
+if dpkg-query -W -f='${Status}' winehq-stable 2>/dev/null | grep -q "install ok installed"; then touch "$JEL"; exit 0; fi
+export DEBIAN_FRONTEND=noninteractive
+A="-o DPkg::Lock::Timeout=900 -o Dpkg::Options::=--force-confold -q"
+dpkg --print-foreign-architectures | grep -qx i386 || dpkg --add-architecture i386
+apt-get $A update || exit 1
+apt-get $A install -y --install-recommends winehq-stable || exit 1
+touch "$JEL"
+echo "WINLUX: az új Wine ($(/usr/bin/wine --version 2>/dev/null)) telepítve."

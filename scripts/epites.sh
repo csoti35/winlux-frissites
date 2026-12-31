@@ -12,6 +12,12 @@ cp -a csomag/winlux-alap _build/pkg
 sed "s/@VERSION@/$VER/" _build/pkg/DEBIAN/control.in > _build/pkg/DEBIAN/control && rm _build/pkg/DEBIAN/control.in
 mkdir -p _build/pkg/usr/share/keyrings _build/pkg/etc
 gpg --dearmor < kulcs.asc > _build/pkg/usr/share/keyrings/winlux-frissites.gpg
+# WineHQ aláíró kulcsa (a Wine hivatalos tárolójához) – ujjlenyomat-ellenőrzéssel
+WINEHQ_FPR=D43F640145369C51D786DDEA76F1A20FF987672F
+curl -fsSL https://dl.winehq.org/wine-builds/winehq.key -o _build/winehq.key
+G=$(mktemp -d); gpg --homedir "$G" -q --import _build/winehq.key
+gpg --homedir "$G" --with-colons --fingerprint | grep -q "^fpr:::::::::$WINEHQ_FPR:" || { echo "HIBA: a WineHQ-kulcs ujjlenyomata nem egyezik"; exit 1; }
+gpg --dearmor < _build/winehq.key > _build/pkg/usr/share/keyrings/winlux-winehq.gpg; rm -rf "$G"
 echo "WINLUX 26 – alapcsomag $VER" > _build/pkg/etc/winlux-alap-verzio
 find _build/pkg -path '*/DEBIAN' -prune -o -type f -print0 | xargs -0 chmod go-w
 DEB="winlux-alap_${VER}_all.deb"

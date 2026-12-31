@@ -1,0 +1,7 @@
+# WINLUX: a Wine hivatalos (WineHQ) tárolója – újabb Wine, jobban futnak a Windowsos programok
+Types: deb
+URIs: https://dl.winehq.org/wine-builds/debian
+Suites: trixie
+Components: main
+Architectures: amd64 i386
+Signed-By: /usr/share/keyrings/winlux-winehq.gpg

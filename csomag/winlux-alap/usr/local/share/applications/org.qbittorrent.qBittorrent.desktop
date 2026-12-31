@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=qBittorrent
+GenericName=BitTorrent kliens
+Comment=Torrentek letöltése és megosztása
+TryExec=qbittorrent
+Exec=systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G env QT_QPA_PLATFORM=xcb qbittorrent %U
+Icon=qbittorrent
+Terminal=false
+Categories=Network;FileTransfer;P2P;Qt;
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+StartupWMClass=qbittorrent
+Keywords=bittorrent;torrent;magnet;letöltés;

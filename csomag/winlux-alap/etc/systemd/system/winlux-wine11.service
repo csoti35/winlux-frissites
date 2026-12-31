@@ -1,0 +1,11 @@
+[Unit]
+Description=WINLUX: átállás az új Wine-ra (WineHQ)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/winlux/wine11.kesz
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/winlux-wine11
+Nice=10
+IOSchedulingClass=idle

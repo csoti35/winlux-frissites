@@ -1,0 +1,10 @@
+[Unit]
+Description=WINLUX: átállás az új Wine-ra (indítás után 3 perccel, amíg nem sikerül)
+ConditionPathExists=!/var/lib/winlux/wine11.kesz
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=6h
+
+[Install]
+WantedBy=timers.target
